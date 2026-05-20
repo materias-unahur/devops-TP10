@@ -1,0 +1,18 @@
+DevOps Portfolio — Instalado OK
+
+Release: {{ .Release.Name }}
+Namespace: {{ .Values.global.namespace }}
+Entorno: {{ .Values.global.environment }}
+App version: {{ .Chart.AppVersion }}
+
+Para probar en esta VM con K3s:
+
+  curl -H "Host: {{ .Values.ingress.host }}" http://localhost:30081/
+  curl -H "Host: {{ .Values.ingress.host }}" http://localhost:30081/health
+
+Comandos útiles:
+
+  kubectl get all -n {{ .Values.global.namespace }}
+  kubectl get ingress -n {{ .Values.global.namespace }}
+  helm status {{ .Release.Name }}
+  helm history {{ .Release.Name }}
